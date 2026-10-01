@@ -15,8 +15,10 @@ terraform {
 
   required_providers {
     azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 3.117"
+      source = "hashicorp/azurerm"
+      # Floor: route source DigitalTwinChangeEvents is supported from azurerm 3.30.0.
+      # Ceiling: allow azurerm 4.x; the other route arguments predate 3.0.
+      version = ">= 3.30, < 5.0"
     }
   }
 }
