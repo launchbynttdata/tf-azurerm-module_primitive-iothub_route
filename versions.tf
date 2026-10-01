@@ -11,12 +11,14 @@
 // limitations under the License.
 
 terraform {
-  required_version = "~> 1.0"
+  required_version = "~> 1.5"
 
   required_providers {
-    random = {
-      source  = "hashicorp/random"
-      version = "~> 3.6"
+    azurerm = {
+      source = "hashicorp/azurerm"
+      # Floor: route source DigitalTwinChangeEvents is supported from azurerm 3.30.0.
+      # Ceiling: allow azurerm 4.x; the other route arguments predate 3.0.
+      version = ">= 3.30, < 5.0"
     }
   }
 }

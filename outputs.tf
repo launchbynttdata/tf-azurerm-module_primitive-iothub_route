@@ -10,7 +10,42 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-output "string" {
-  description = "The random string generated from the configured inputs."
-  value       = random_string.string.result
+output "id" {
+  description = "The Azure resource ID of the IoT Hub route."
+  value       = azurerm_iothub_route.iothub_route.id
+}
+
+output "name" {
+  description = "The name of the IoT Hub route."
+  value       = azurerm_iothub_route.iothub_route.name
+}
+
+output "resource_group_name" {
+  description = "The name of the resource group that contains the IoT Hub."
+  value       = azurerm_iothub_route.iothub_route.resource_group_name
+}
+
+output "iothub_name" {
+  description = "The name of the IoT Hub that owns this route."
+  value       = azurerm_iothub_route.iothub_route.iothub_name
+}
+
+output "route_source" {
+  description = "The IoT Hub message source this route applies to."
+  value       = azurerm_iothub_route.iothub_route.source
+}
+
+output "condition" {
+  description = "The IoT Hub query evaluated for this route. When condition is omitted, AzureRM stores the provider default true."
+  value       = azurerm_iothub_route.iothub_route.condition
+}
+
+output "endpoint_names" {
+  description = "The endpoint name that receives messages matching this route."
+  value       = azurerm_iothub_route.iothub_route.endpoint_names
+}
+
+output "enabled" {
+  description = "Whether the IoT Hub route is enabled."
+  value       = azurerm_iothub_route.iothub_route.enabled
 }

@@ -10,8 +10,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-resource "random_string" "string" {
-  length  = var.length
-  numeric = var.number
-  special = var.special
+resource "azurerm_iothub_route" "iothub_route" {
+  name                = var.name
+  resource_group_name = var.resource_group_name
+  iothub_name         = var.iothub_name
+  source              = var.route_source
+  condition           = var.condition
+  endpoint_names      = var.endpoint_names
+  enabled             = var.enabled
 }
